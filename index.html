@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<title>Realistic Birthday Surprise</title>
+<title>Mobile Birthday Surprise</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
@@ -14,6 +14,7 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body{
@@ -26,6 +27,7 @@ body{
     justify-content:center;
     align-items:center;
     position:relative;
+    padding:15px;
 }
 
 /* STARS */
@@ -56,32 +58,35 @@ body{
     }
 }
 
-/* MAIN CARD */
+/* CARD */
 
 .card{
     position:relative;
-    width:90%;
-    max-width:750px;
-    padding:50px;
-    border-radius:30px;
+    width:100%;
+    max-width:380px;
+    padding:25px 20px;
+    border-radius:25px;
     background:rgba(255,255,255,0.05);
     backdrop-filter:blur(10px);
     box-shadow:
-    0 0 30px rgba(255,255,255,0.1),
-    0 0 100px rgba(255,105,180,0.1);
+    0 0 25px rgba(255,255,255,0.1),
+    0 0 80px rgba(255,105,180,0.1);
     text-align:center;
     z-index:2;
 }
 
+/* TITLE */
+
 .title{
-    font-size:4rem;
+    font-size:2.3rem;
     color:#fff;
     text-shadow:
     0 0 10px #fff,
     0 0 20px #ff0080,
     0 0 40px #ff0080;
-    margin-bottom:10px;
+    margin-bottom:8px;
     animation:floatText 3s ease-in-out infinite;
+    line-height:1.2;
 }
 
 @keyframes floatText{
@@ -89,62 +94,64 @@ body{
         transform:translateY(0px);
     }
     50%{
-        transform:translateY(-10px);
+        transform:translateY(-6px);
     }
 }
 
 .subtitle{
     color:#ffd6e7;
-    font-size:1.2rem;
-    margin-bottom:40px;
+    font-size:0.95rem;
+    margin-bottom:30px;
+    line-height:1.5;
 }
 
 /* CAKE */
 
 .cake{
     position:relative;
-    width:260px;
-    height:250px;
-    margin:0 auto 40px;
+    width:200px;
+    height:200px;
+    margin:0 auto 30px;
+    transform:scale(0.95);
 }
 
 .plate{
     position:absolute;
     bottom:0;
-    width:280px;
-    height:25px;
+    width:220px;
+    height:20px;
     background:#d9d9d9;
     left:-10px;
     border-radius:50%;
-    box-shadow:0 0 30px rgba(255,255,255,0.3);
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
 }
 
 .layer-bottom{
     position:absolute;
-    bottom:20px;
-    width:260px;
-    height:90px;
+    bottom:18px;
+    width:200px;
+    height:75px;
     background:linear-gradient(to bottom,#ff6cab,#ff2e63);
-    border-radius:20px;
+    border-radius:18px;
     box-shadow:0 10px 20px rgba(0,0,0,0.5);
 }
 
 .layer-middle{
     position:absolute;
-    bottom:100px;
-    left:30px;
-    width:200px;
-    height:70px;
+    bottom:88px;
+    left:22px;
+    width:155px;
+    height:60px;
     background:linear-gradient(to bottom,#ff9ec4,#ff4d88);
-    border-radius:20px;
+    border-radius:18px;
 }
 
 .icing{
     position:absolute;
-    bottom:155px;
-    left:30px;
-    width:200px;
-    height:20px;
+    bottom:138px;
+    left:22px;
+    width:155px;
+    height:18px;
     background:white;
     border-radius:20px;
 }
@@ -153,10 +160,10 @@ body{
 
 .candle{
     position:absolute;
-    bottom:175px;
-    left:120px;
-    width:20px;
-    height:70px;
+    bottom:155px;
+    left:90px;
+    width:18px;
+    height:60px;
     background:repeating-linear-gradient(
         45deg,
         #fff,
@@ -169,12 +176,12 @@ body{
 
 .flame{
     position:absolute;
-    top:-35px;
+    top:-30px;
     left:-5px;
-    width:30px;
-    height:40px;
+    width:28px;
+    height:35px;
     background:radial-gradient(circle,#fff176,#ff9800,#ff5722);
-    border-radius:50% 50% 50% 50%;
+    border-radius:50%;
     animation:flicker 0.15s infinite alternate;
     box-shadow:
     0 0 20px orange,
@@ -193,7 +200,7 @@ body{
 /* BUTTON */
 
 button{
-    padding:16px 40px;
+    padding:15px 25px;
     border:none;
     border-radius:50px;
     background:linear-gradient(45deg,#ff0080,#ff4da6);
@@ -201,32 +208,32 @@ button{
     font-size:1rem;
     font-weight:bold;
     cursor:pointer;
-    transition:0.4s;
+    transition:0.3s;
     box-shadow:0 0 20px rgba(255,0,128,0.5);
+    width:100%;
+    max-width:260px;
 }
 
-button:hover{
-    transform:scale(1.08);
-    box-shadow:
-    0 0 20px #ff0080,
-    0 0 50px #ff0080;
+button:active{
+    transform:scale(0.95);
 }
 
 /* MESSAGE */
 
 .message{
-    margin-top:30px;
+    margin-top:25px;
     color:white;
-    font-size:1.3rem;
+    font-size:1rem;
     line-height:1.8;
     opacity:0;
     transition:1.5s;
+    padding:0 5px;
 }
 
 /* PHOTO */
 
 .birthday-photo{
-    margin-top:30px;
+    margin-top:25px;
     opacity:0;
     transform:scale(0.5);
     transition:1.5s;
@@ -238,8 +245,9 @@ button:hover{
 }
 
 .birthday-photo img{
-    width:260px;
-    height:260px;
+    width:220px;
+    height:220px;
+    max-width:100%;
     object-fit:cover;
     border-radius:25px;
     border:4px solid rgba(255,255,255,0.8);
@@ -254,7 +262,7 @@ button:hover{
         transform:translateY(0px);
     }
     50%{
-        transform:translateY(-10px);
+        transform:translateY(-8px);
     }
 }
 
@@ -262,8 +270,8 @@ button:hover{
 
 .firework{
     position:absolute;
-    width:6px;
-    height:6px;
+    width:5px;
+    height:5px;
     border-radius:50%;
     animation:explode 1.5s ease-out forwards;
 }
@@ -283,8 +291,8 @@ button:hover{
 
 .light{
     position:absolute;
-    width:6px;
-    height:6px;
+    width:5px;
+    height:5px;
     background:white;
     border-radius:50%;
     filter:blur(1px);
@@ -299,6 +307,38 @@ button:hover{
     to{
         transform:translateY(-120vh);
         opacity:1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width:480px){
+
+    .title{
+        font-size:1.9rem;
+    }
+
+    .subtitle{
+        font-size:0.85rem;
+    }
+
+    .cake{
+        transform:scale(0.82);
+        margin-bottom:10px;
+    }
+
+    button{
+        font-size:0.95rem;
+        padding:14px 18px;
+    }
+
+    .message{
+        font-size:0.92rem;
+    }
+
+    .birthday-photo img{
+        width:190px;
+        height:190px;
     }
 }
 
@@ -338,15 +378,12 @@ button:hover{
     </button>
 
     <div class="message" id="message">
-        💖 Happy Birthday! Kupal HA HA HA HA HA HA HA!🎂✨
+        💖 Happy Birthday! Kupal HAHAHAHAHA 🎂✨
     </div>
-
-    <!-- PHOTO -->
 
     <div class="birthday-photo" id="birthdayPhoto">
 
-        <!-- PALITAN MO LANG YUNG IMAGE -->
-
+        <!-- PALITAN MO LANG IMAGE -->
         <img src="malupiton.jpg" alt="Birthday Photo">
 
     </div>
@@ -357,7 +394,7 @@ button:hover{
 
 /* STARS */
 
-for(let i=0;i<120;i++){
+for(let i=0;i<100;i++){
 
     const star=document.createElement("div");
     star.classList.add("star");
@@ -373,12 +410,13 @@ for(let i=0;i<120;i++){
 
 /* FLOATING LIGHTS */
 
-for(let i=0;i<30;i++){
+for(let i=0;i<20;i++){
 
     const light=document.createElement("div");
     light.classList.add("light");
 
     light.style.left=Math.random()*100+"%";
+
     light.style.animationDuration=
     (Math.random()*10+5)+"s";
 
@@ -399,10 +437,10 @@ function celebrate(){
     .getElementById("birthdayPhoto")
     .classList.add("show");
 
-    /* Voice Message */
+    /* VOICE */
 
     const msg = new SpeechSynthesisUtterance(
-        "Happy Birthday! Kopal HA HA HA HA HA HA HA!"
+        "Happy Birthday! Kupal hahaha!"
     );
 
     msg.rate = 0.95;
@@ -422,7 +460,13 @@ function celebrate(){
                 Math.random()*window.innerHeight/2
             );
 
-        },j*500);
+        },j*450);
+    }
+
+    /* VIBRATION FOR ANDROID */
+
+    if(navigator.vibrate){
+        navigator.vibrate([200,100,200,100,300]);
     }
 }
 
@@ -440,7 +484,7 @@ function createFirework(x,y){
         "#ff9100"
     ];
 
-    for(let i=0;i<120;i++){
+    for(let i=0;i<80;i++){
 
         const firework=document.createElement("div");
 
@@ -453,7 +497,7 @@ function createFirework(x,y){
         colors[Math.floor(Math.random()*colors.length)];
 
         const angle=Math.random()*360;
-        const distance=Math.random()*300;
+        const distance=Math.random()*220;
 
         const xMove=Math.cos(angle)*distance+"px";
         const yMove=Math.sin(angle)*distance+"px";
