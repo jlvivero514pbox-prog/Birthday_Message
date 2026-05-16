@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Realistic Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:
+    radial-gradient(circle at top,#1b2735,#090a0f 70%);
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* STARS */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.2;
+    }
+    to{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+/* MAIN CARD */
+
+.card{
+    position:relative;
+    width:90%;
+    max-width:750px;
+    padding:50px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.1),
+    0 0 100px rgba(255,105,180,0.1);
+    text-align:center;
+    z-index:2;
+}
+
+.title{
+    font-size:4rem;
+    color:#fff;
+    text-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff0080,
+    0 0 40px #ff0080;
+    margin-bottom:10px;
+    animation:floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.subtitle{
+    color:#ffd6e7;
+    font-size:1.2rem;
+    margin-bottom:40px;
+}
+
+/* CAKE */
+
+.cake{
+    position:relative;
+    width:260px;
+    height:250px;
+    margin:0 auto 40px;
+}
+
+.plate{
+    position:absolute;
+    bottom:0;
+    width:280px;
+    height:25px;
+    background:#d9d9d9;
+    left:-10px;
+    border-radius:50%;
+    box-shadow:0 0 30px rgba(255,255,255,0.3);
+}
+
+.layer-bottom{
+    position:absolute;
+    bottom:20px;
+    width:260px;
+    height:90px;
+    background:linear-gradient(to bottom,#ff6cab,#ff2e63);
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.5);
+}
+
+.layer-middle{
+    position:absolute;
+    bottom:100px;
+    left:30px;
+    width:200px;
+    height:70px;
+    background:linear-gradient(to bottom,#ff9ec4,#ff4d88);
+    border-radius:20px;
+}
+
+.icing{
+    position:absolute;
+    bottom:155px;
+    left:30px;
+    width:200px;
+    height:20px;
+    background:white;
+    border-radius:20px;
+}
+
+/* CANDLE */
+
+.candle{
+    position:absolute;
+    bottom:175px;
+    left:120px;
+    width:20px;
+    height:70px;
+    background:repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 5px,
+        #ff69b4 5px,
+        #ff69b4 10px
+    );
+    border-radius:10px;
+}
+
+.flame{
+    position:absolute;
+    top:-35px;
+    left:-5px;
+    width:30px;
+    height:40px;
+    background:radial-gradient(circle,#fff176,#ff9800,#ff5722);
+    border-radius:50% 50% 50% 50%;
+    animation:flicker 0.15s infinite alternate;
+    box-shadow:
+    0 0 20px orange,
+    0 0 40px yellow;
+}
+
+@keyframes flicker{
+    from{
+        transform:translateX(-2px) scale(1);
+    }
+    to{
+        transform:translateX(2px) scale(1.1);
+    }
+}
+
+/* BUTTON */
+
+button{
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff0080,#ff4da6);
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(255,0,128,0.5);
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:
+    0 0 20px #ff0080,
+    0 0 50px #ff0080;
+}
+
+/* MESSAGE */
+
+.message{
+    margin-top:30px;
+    color:white;
+    font-size:1.3rem;
+    line-height:1.8;
+    opacity:0;
+    transition:1.5s;
+}
+
+/* PHOTO */
+
+.birthday-photo{
+    margin-top:30px;
+    opacity:0;
+    transform:scale(0.5);
+    transition:1.5s;
+}
+
+.birthday-photo.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.birthday-photo img{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid rgba(255,255,255,0.8);
+    box-shadow:
+    0 0 20px rgba(255,255,255,0.4),
+    0 0 50px rgba(255,0,128,0.5);
+    animation:floatImage 4s ease-in-out infinite;
+}
+
+@keyframes floatImage{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* FIREWORKS */
+
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x),var(--y)) scale(0);
+        opacity:0;
+    }
+}
+
+/* FLOATING LIGHTS */
+
+.light{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    filter:blur(1px);
+    animation:floatLight 10s linear infinite;
+}
+
+@keyframes floatLight{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+
+    <h1 class="title">Happy Birthday 🎉</h1>
+
+    <p class="subtitle">
+        A beautiful day for someone truly special ✨
+    </p>
+
+    <div class="cake">
+
+        <div class="plate"></div>
+
+        <div class="layer-bottom"></div>
+
+        <div class="layer-middle"></div>
+
+        <div class="icing"></div>
+
+        <div class="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+
+    </div>
+
+    <button onclick="celebrate()">
+        Blow the Candle 🕯️
+    </button>
+
+    <div class="message" id="message">
+        💖 Happy Birthday! Kupal HA HA HA HA HA HA HA!🎂✨
+    </div>
+
+    <!-- PHOTO -->
+
+    <div class="birthday-photo" id="birthdayPhoto">
+
+        <!-- PALITAN MO LANG YUNG IMAGE -->
+
+        <img src="malupiton.jpg" alt="Birthday Photo">
+
+    </div>
+
+</div>
+
+<script>
+
+/* STARS */
+
+for(let i=0;i<120;i++){
+
+    const star=document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDuration=
+    (Math.random()*3+2)+"s";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+/* FLOATING LIGHTS */
+
+for(let i=0;i<30;i++){
+
+    const light=document.createElement("div");
+    light.classList.add("light");
+
+    light.style.left=Math.random()*100+"%";
+    light.style.animationDuration=
+    (Math.random()*10+5)+"s";
+
+    light.style.opacity=Math.random();
+
+    document.body.appendChild(light);
+}
+
+/* CELEBRATION */
+
+function celebrate(){
+
+    document.getElementById("flame").style.display="none";
+
+    document.getElementById("message").style.opacity="1";
+
+    document
+    .getElementById("birthdayPhoto")
+    .classList.add("show");
+
+    /* Voice Message */
+
+    const msg = new SpeechSynthesisUtterance(
+        "Happy Birthday! Kopal HA HA HA HA HA HA HA!"
+    );
+
+    msg.rate = 0.95;
+    msg.pitch = 1.1;
+    msg.volume = 1;
+
+    speechSynthesis.speak(msg);
+
+    /* FIREWORKS */
+
+    for(let j=0;j<8;j++){
+
+        setTimeout(()=>{
+
+            createFirework(
+                Math.random()*window.innerWidth,
+                Math.random()*window.innerHeight/2
+            );
+
+        },j*500);
+    }
+}
+
+/* FIREWORK FUNCTION */
+
+function createFirework(x,y){
+
+    const colors=[
+        "#ff1744",
+        "#f50057",
+        "#ffea00",
+        "#00e5ff",
+        "#76ff03",
+        "#ffffff",
+        "#ff9100"
+    ];
+
+    for(let i=0;i<120;i++){
+
+        const firework=document.createElement("div");
+
+        firework.classList.add("firework");
+
+        firework.style.left=x+"px";
+        firework.style.top=y+"px";
+
+        firework.style.background=
+        colors[Math.floor(Math.random()*colors.length)];
+
+        const angle=Math.random()*360;
+        const distance=Math.random()*300;
+
+        const xMove=Math.cos(angle)*distance+"px";
+        const yMove=Math.sin(angle)*distance+"px";
+
+        firework.style.setProperty("--x",xMove);
+        firework.style.setProperty("--y",yMove);
+
+        document.body.appendChild(firework);
+
+        setTimeout(()=>{
+            firework.remove();
+        },1500);
+    }
+}
+
+</script>
+
+</body>
+</html>
